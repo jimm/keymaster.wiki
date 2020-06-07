@@ -7,7 +7,24 @@
 >
 > -- markg@be.com
 
-## TODO instrument initialization/editing
+## Cmd-A not handled correctly in text controls
+
+Cmd-A is mapped to "Send All Notes Off", but it should be passed through to
+the native handler when in a text control so it can perform its normal
+function of selecting all text in the control.
+
+Because it's the command key that creates the key down event not the "A",
+the code doesn't skip processing of the incoming "A" and it never reaches
+`Frame::handle_global_key_event`.
+
+# Missing Features
+
+## Sysex in Named Messages
+
+Currently Named Messages only support non-sysex messages. They should
+probably support blobs of bytes.
+
+## Instrument Initialization/Editing
 
 On startup, KeyMaster finds all attached MIDI instruments. When the project
 is saved, it saves those instruments. When a project is loaded, it loads
@@ -25,21 +42,6 @@ different,
 
 Finally, should there be a way to edit the list of instruments? Without
 that, all old instruments will hang around forever.
-
-## TODO Cmd-A not handled correctly in text controls
-
-Cmd-A is mapped to "Send All Notes Off", but it should be passed through to
-the native handler when in a text control so it can perform its normal
-function of selecting all text in the control.
-
-Because it's the command key that creates the key down event not the "A",
-the code doesn't skip processing of the incoming "A" and it never reaches
-`Frame::handle_global_key_event`.
-
-# Missing Features
-
-- Sysex in Named Messages. Currently Named Messages only support non-sysex
-  messages. They should probably support blobs of bytes.
 
 # New Feature Ideas
 
