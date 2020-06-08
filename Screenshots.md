@@ -9,7 +9,7 @@
 This screen shot shows the main window, which is broken up into sections. On
 the upper left is the list of songs in the current set list. (There is
 always at least one set list called "All Songs" that stores all of the songs
-you've defined, alphabetically.)
+you've defined, sorted alphabetically.)
 
 The top middle section of the main window shows the patches in the current
 song.

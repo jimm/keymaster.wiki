@@ -7,38 +7,31 @@ interesting and creative uses of KeyMaster.
 
 # Don't Panic!
 
-Hitting ESCAPE immediately sends the standard all-notes-off controller
-message to every output instrument on all 16 MIDI channels. Hitting '.' (the
-period key) sends a "super panic": individual note off messages are sent to
-every note on all 16 channels to every output instrument (this may take a
-few seconds).
+Hitting Ctrl-A (Cmd-A on the Mac) immediately sends the standard
+all-notes-off controller message to every output instrument on all 16 MIDI
+channels. Hitting Ctrl-. (Cmd-. on the Mac) sends a "super panic":
+individual note off messages are sent to every note on all 16 channels to
+every output instrument (this may take a few seconds).
 
 # From One, Many
 
 You can turn one note into multiple notes by setting up two different
-connections that connect the same input to the same output. For example, the
-following patch would play octaves by passing through the original note and
-adding a note one octave up:
-
-```markdown
-# Songs
-## My Song
-### Many Notes
-#### my_in, all, my_out, all
-#### my_in, all, my_out, all
-     - xpose 12
-```
+connections that connect the same input to the same output. For example, you
+could play octaves by passing through the original note and adding a note
+one octave up.
 
 # This One Goes to 11
 
-Use start bytes or messages to set initial volumes for instruments, for
-example resetting all instrument's volumes to 127.
+Use named messages to set initial volumes for instruments, for example
+resetting all instrument's volumes to 127. Use that named message in any
+patch that calls for it, or assign it to a trigger.
 
 # Hands-Free
 
-Use KeyMaster to play notes! A patch's start bytes can be used to play one
-or more notes-on messages, and the stop bytes can be used to play the
-corresponding note-off messages. Great for those really long drones.
+Use KeyMaster to play notes! A patch's start named message can be used to
+play one or more notes-on messages, and the stop named message can be used
+to play the corresponding note-off messages. Great for those really long
+drones.
 
 # Tuning
 
@@ -50,26 +43,26 @@ example,
 
 1. Patch One
 
-   - Start message: program changes and note-ons for reference synth A and
-     another synth (B).
-   - Stop message: note-off for synth B.
+   - Start named message: program changes and note-ons for reference synth A
+     and another synth (B).
+   - Stop named message: note-off for synth B.
 
 2. Patch Two
 
-   - Start message: program change and note-on for synth C.
-   - Stop message: note-off for synth C.
+   - Start named message: program change and note-on for synth C.
+   - Stop named message: note-off for synth C.
 
 3. Patch Three
 
-   - Start message: program change and note-on for synth D.
-   - Stop message: note-offs for synth D and reference synth A.
+   - Start named message: program change and note-on for synth D.
+   - Stop named message: note-offs for synth D and reference synth A.
 
 # Matching Names
 
-When you enter the name of a set list, song, or patch, you need not type
-the whole name. Just use the shortest unique prefix of the name. Actually,
-you can type any _regular expression_. (Explaining what that means is out of
-scope for this manual.)
+When you use "Find Song" or "Find Set List" in the "Go" menu, you need not
+type the whole name. Just use the shortest unique string within the name.
+Actually, you can type any _regular expression_. (Explaining what that means
+is out of scope for this manual.)
 
 Also, you needn't worry about matching upper and lower case; all name
 comparisons are case-insensitive. (The regular expression is automatically

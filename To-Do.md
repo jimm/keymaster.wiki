@@ -7,15 +7,15 @@
 >
 > -- markg@be.com
 
-## Cmd-A not handled correctly in text controls
+## Ctrl-A / Cmd-A not handled correctly in text controls
 
-Cmd-A is mapped to "Send All Notes Off", but it should be passed through to
-the native handler when in a text control so it can perform its normal
-function of selecting all text in the control.
+Ctrl-A (Cmd-A on the Mac) is mapped to "Send All Notes Off", but it should
+be passed through to the native handler when in a text control so it can
+perform its normal function of selecting all text in the control.
 
-Because it's the command key that creates the key down event not the "A",
-the code doesn't skip processing of the incoming "A" and it never reaches
-`Frame::handle_global_key_event`.
+Because it's the control/command key that creates the key down event and not
+the "A", the code doesn't skip processing of the incoming "A" and it never
+reaches `Frame::handle_global_key_event`.
 
 # Missing Features
 
@@ -113,10 +113,10 @@ stored in the input. Does it make sense to move them to the connection?
 
 ## Edit
 
-Use Cmd-Z, -X, -C, -V, -D (undo, cut, copy, paste, duplicate), all for
-current type (except undo). Command pattern?
+Use Ctrl- (or Cmd-) -Z, -X, -C, -V, -D (undo, cut, copy, paste, duplicate),
+all for current type (except undo). Command pattern?
 
-Cmd-N for new current obj? Shift Cmd-N for new project.
+Ctrl/Cmd-N for new current obj? Shift Ctrl/Cmd-N for new project.
 
 ## Connections
 
@@ -125,8 +125,7 @@ Cmd-N for new current obj? Shift Cmd-N for new project.
 
 ## Controller Filters
 
-- Add "must pass through 0 and/or 127"
-     - Map all values 0-127 (allow diff value for each input value)
+- Map all values 0-127 (allow diff value for each input value)
 
 ## Editor
 

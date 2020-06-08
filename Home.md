@@ -51,8 +51,8 @@ Install PortMidi. If you use `brew`, you can install it by running `brew
 install portmidi`.
 
 Install wxWidgets. Here are their [installation
-instructions](https://wiki.wxwidgets.org/Install). Even simpler: if you use
-`brew` on the Mac you can install it by running `brew install wxmac`.
+instructions](https://wiki.wxwidgets.org/Install). Even simpler if you use
+`brew` on the Mac: you can install it by running `brew install wxmac`.
 
 SQLite3 comes with MacOS. In case you're on another platform, here is the
 [download page](https://www.sqlite.org/download.html).
@@ -80,9 +80,9 @@ keymaster [keymaster_file.km]
 ```
 starts KeyMaster and optionally loads `keymaster_file.km`.
 
-If you start KeyMaster without specifying a project database file, it scans
-your system to find all attached MIDI devices and then, as a convenience,
-creates a number of songs that link them together in various combinations.
+If you start KeyMaster without specifying a save file, it scans your system
+to find all attached MIDI devices and then, as a convenience, creates a
+number of songs that link them together in various combinations.
 
 # More Information
 
