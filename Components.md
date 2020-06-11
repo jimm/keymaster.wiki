@@ -98,11 +98,9 @@ in alphabetical order. It's special because it can't be deleted, edited
 
 # Named Messages
 
-A _named message_ is a list of MIDI bytes with a name. Named messages can be
-sent via triggers (see below) and can be sent when a patch starts or stops.
-
-_Note_: currently, the MIDI bytes in a named message must be non-sysex
-messages. That will be fixed.
+A _named message_ is a list of MIDI messages with a name. Named messages can
+be sent via triggers (see below) and can be sent when a patch starts or
+stops.
 
 Named messages are sent to all output instruments. The MIDI bytes are sent
 from KeyMaster with channels unchanged. If a named message contains
@@ -115,8 +113,8 @@ A _trigger_ looks for a particular "trigger input" and performs some action
 when it is seen.
 
 Trigger Inputs:
-- Computer function key press
-- A particular incoming MIDI message from a paticular input instrument
+- A computer function key
+- A non-sysex MIDI message from a paticular input instrument
 
 A sigle trigger may respond separately to both a key press and a MIDI
 message.

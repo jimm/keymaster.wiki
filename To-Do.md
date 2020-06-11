@@ -7,22 +7,7 @@
 >
 > -- markg@be.com
 
-## Ctrl-A / Cmd-A not handled correctly in text controls
-
-Ctrl-A (Cmd-A on the Mac) is mapped to "Send All Notes Off", but it should
-be passed through to the native handler when in a text control so it can
-perform its normal function of selecting all text in the control.
-
-Because it's the control/command key that creates the key down event and not
-the "A", the code doesn't skip processing of the incoming "A" and it never
-reaches `Frame::handle_global_key_event`.
-
 # Missing Features
-
-## Sysex in Named Messages
-
-Currently Named Messages only support non-sysex messages. They should
-probably support blobs of bytes.
 
 ## Instrument Initialization/Editing
 
@@ -39,6 +24,11 @@ different,
     - Check to see if it's even used
     - Options: remap, ignore, delete
     - Should map add new instrument or replace?
+
+Reaper seems to have four states for MIDI hardware: enabled, disabled, not
+present, and "!!! N/A Enabled", which means it's enabled but not attached.
+KeyMaster should probably do the same, so that instruments are in one of
+those four states.
 
 Finally, should there be a way to edit the list of instruments? Without
 that, all old instruments will hang around forever.
@@ -97,11 +87,12 @@ that, all old instruments will hang around forever.
 - Arpeggiator (rate, direction, velocity changes?, other Hydrasynth
   options)
 - Note scale remapper
-- Note repeater (rate, num repeats, fade, octave)
+- Note repeater (needs MIDI clock messages, division, num repeats, fade,
+  octave)
+- Delay (millisecs or tempo if clock)
 - Randomizer
 - Note to chord
-  - Velocity scale remapper
-- Delay
+- Velocity scale remapper
 - Multi-CC controller from a single CC (map one CC to multiple ones)
 - Fixed note length
 - Tempo divider
@@ -126,8 +117,14 @@ Ctrl/Cmd-N for new current obj? Shift Ctrl/Cmd-N for new project.
 ## Controller Filters
 
 - Map all values 0-127 (allow diff value for each input value)
+- Different scaling/curves
 
-## Editor
+## Triggers
+
+- Trigger on any program change from any source, which would
+  require "wildcard" MIDI messages something like [0xcX, 0xXX]
+
+## Editor / GUI
 
 - Drag and drop to reorder: patch, set list
     - Reordering connections doesn't matter, but no harm in allowing it
