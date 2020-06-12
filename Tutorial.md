@@ -169,9 +169,9 @@ needs to come after the "# Messages" section we defined above.
 Set lists are lists of song names. You can define as many as you like, and
 use them to hold lists of songs for a performance.
 
-There is always one master set list that contains all of the songs you
-define in your KeyMaster project, so you don't have to have any song lists
-at all.
+There is always one set list named "All Songs" that contains all of the
+songs you define in your KeyMaster project, so you don't have to have any
+song lists at all.
 
 ```markdown
 # Set Lists

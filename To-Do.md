@@ -7,15 +7,28 @@
 >
 > -- markg@be.com
 
+## Empty Patches
+
+Need to be able to handle empty patches and empty songs for a few reasons.
+First, on create from the GUI it should be empty. Second, if there are no
+attached inputs or outputs we can't create a connection anyway.
+
 # Missing Features
 
 ## Instrument Initialization/Editing
 
-On startup, KeyMaster finds all attached MIDI instruments. When the project
-is saved, it saves those instruments. When a project is loaded, it loads
-those instruments and enables/disables them depending on if those
-instruments are currently attached. There's no reconciliation done --- it
-doesn't re-scan for all attached instruments.
+Problem: need to store device id because port names can be same for
+different versions of same device (for example, USB and non-USB Sledge
+outputs are both named "Sledge"). But what about disconnected / disabled
+devices?
+
+On startup if no project is loaded, KeyMaster finds all attached MIDI
+instruments. When the project is saved, it saves those instruments. When a
+project is loaded, it loads those instruments and enables/disables them
+depending on if those instruments are currently attached. There's no
+reconciliation done --- it doesn't re-scan for all attached instruments,
+which means that any instruments that are attached but were not saved in the
+database won't be available.
 
 So when a project is loaded, compare loaded to found instruments. If
 different,
@@ -32,6 +45,15 @@ those four states.
 
 Finally, should there be a way to edit the list of instruments? Without
 that, all old instruments will hang around forever.
+
+## "Changed" Flag
+
+Add a "changed" flag to a project in memory so that the program can ask to
+save when quitting or opening a new project.
+https://docs.wxwidgets.org/trunk/classwx_close_event.html
+- Ask to save when new project or open file
+- Disable save and save as menu items if nothing changed
+
 
 # New Feature Ideas
 
@@ -67,11 +89,6 @@ that, all old instruments will hang around forever.
 - Add a "big patch name window" that shows current song and patch in big
   letters.
 
-- Add a "changed" flag to project so frame can ask to save when opening a
-  new project. https://docs.wxwidgets.org/trunk/classwx_close_event.html
-  - Ask to save when new project or open file
-  - Disable save and save as menu items if nothing changed
-
 - MIDI to text; output file or text window
 
 ## Ideas from Midihub (https://blokas.io/midihub/)
@@ -83,7 +100,7 @@ that, all old instruments will hang around forever.
           first note played in chord, retriggered for all notes)
     - CC ADSR envelope
       - trigger (always running, 1st note, retrigger every note)
-    - master MIDI clock
+    - main MIDI clock
 - Arpeggiator (rate, direction, velocity changes?, other Hydrasynth
   options)
 - Note scale remapper
