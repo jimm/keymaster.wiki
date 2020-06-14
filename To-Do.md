@@ -155,6 +155,12 @@ conns we'd have send it to monitor twice.
 Maybe input could have the monitor draw a line on both input and output
 side, or timestamp or something, to say "start of input".
 
+## Storage
+
+Perhaps use https://www.sqlite.org/pragma.html#pragma_application_id and
+https://www.sqlite.org/pragma.html#pragma_user_version to store app id and
+db version. Could use user_version to do database migrations.
+
 # Documentation
 
 - Document the GUI. Clicking on things to activate (messages send),
