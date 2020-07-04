@@ -13,6 +13,8 @@ Need to be able to handle empty patches and empty songs for a few reasons.
 First, on create from the GUI it should be empty. Second, if there are no
 attached inputs or outputs we can't create a connection anyway.
 
+## Nomenclature: "All Notes Off" in menu, "panic" trigger action
+
 # Missing Features
 
 ## Instrument Initialization/Editing
