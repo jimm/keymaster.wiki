@@ -64,6 +64,9 @@ https://docs.wxwidgets.org/trunk/classwx_close_event.html
 >
 > -- Steve Jobs
 
+- Sustain latch. First down/up (non-zero/0) turn on sustain. Second pair
+  turns it off.
+
 - Timing tests from input to output to make sure the connection code is fast
   enough.
 
