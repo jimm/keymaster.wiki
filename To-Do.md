@@ -17,6 +17,11 @@ attached inputs or outputs we can't create a connection anyway.
 
 # Missing Features
 
+## Editor for Song MIDI Clock Data
+
+Need to update the song editor so that you can edit the song's clock tempo
+and clock on/off switch. For now you can edit the database.
+
 ## Database migration
 
 ## Instrument Initialization/Editing
