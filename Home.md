@@ -30,6 +30,9 @@ an instrument's buttons.
 Any array of MIDI commands can be stored as a named _message_ which can be
 sent via a trigger, a key press, or from any filter.
 
+A master MIDI clock is sent to all outputs when it is running. The tempo can
+be set per song.
+
 A software panic button turns off any stuck notes.
 
 KeyMaster is cross-platform: it should run on Mac OS X, Linux, and Windows.

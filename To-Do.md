@@ -17,6 +17,8 @@ attached inputs or outputs we can't create a connection anyway.
 
 # Missing Features
 
+## Database migration
+
 ## Instrument Initialization/Editing
 
 Problem: need to store device id because port names can be same for

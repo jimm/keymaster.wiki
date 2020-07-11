@@ -6,6 +6,8 @@
 
 - wWidgets-based GUI. Store data in a Sqlite3 database.
 
+- Master clock.
+
 # 0.0.1
 
 - Initial version.

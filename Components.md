@@ -33,6 +33,9 @@ triggers.
 When a song becomes the current song, its first patch is made the current
 patch.
 
+A song also has a tempo for the master MIDI clock and a switch that
+determines if the clock should be started when the song becomes active.
+
 # Patches
 
 A _patch_ is a named collection of connections that can modify the MIDI
