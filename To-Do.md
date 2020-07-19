@@ -7,6 +7,18 @@
 >
 > -- markg@be.com
 
+## Static Text Field Truncation
+
+All of a sudden, a bunch of static text fields are being truncated. "Clock"
+is displayed "Cloc", "Name" shows "Nam". Adding a space after the original
+text fixes the problem, but this should not be happening.
+
+I need to test this on my pre-Catalina Mac.
+
+## Name Field Sizes
+
+Song and patch name fields in their editors need to be longer.
+
 ## Empty Patches
 
 Need to be able to handle empty patches and empty songs for a few reasons.
@@ -73,6 +85,8 @@ https://docs.wxwidgets.org/trunk/classwx_close_event.html
 
 - Sustain latch. First down/up (non-zero/0) turn on sustain. Second pair
   turns it off.
+
+- Sustain -> Sostenuto.
 
 - Timing tests from input to output to make sure the connection code is fast
   enough.
