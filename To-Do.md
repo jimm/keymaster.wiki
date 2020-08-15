@@ -7,6 +7,16 @@
 >
 > -- markg@be.com
 
+## Menu Bar Not Accepting Clicks
+
+On macOS all of a sudden (starting in mid-August 2020), when KeyMaster is
+launched the main menu does not respond to mouse clicks at all UNTIL you
+switch to another app. So after starting KeyMaster, switch to another app
+then switch back. This is horrible, but I'm not yet sure how to debug this.
+I suspect an OS update (I'm on Catalina 10.15.6) because I recompiled and
+ran multiple older working versions of KeyMaster and the problem still
+exists.
+
 ## Static Text Field Truncation
 
 All of a sudden, a bunch of static text fields are being truncated. "Clock"
