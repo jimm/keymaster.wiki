@@ -7,6 +7,14 @@
 >
 > -- markg@be.com
 
+## When Create Connection, Start It
+
+After creating a connection it doesn't run until after moved away/come back.
+
+## When Create Song, Jump to It
+
+## Hide Prog Chg in Conn Editor Until Output Channel Picked
+
 ## Menu Bar Not Accepting Clicks
 
 On macOS all of a sudden (starting in mid-August 2020), when KeyMaster is
@@ -38,6 +46,8 @@ attached inputs or outputs we can't create a connection anyway.
 ## Nomenclature: "All Notes Off" in menu, "panic" trigger action
 
 # Missing Features
+
+## Mute a Connection or an Instrument Quickly
 
 ## Editor for Song MIDI Clock Data
 
