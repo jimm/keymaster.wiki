@@ -7,13 +7,7 @@
 >
 > -- markg@be.com
 
-## When Create Connection, Start It
-
-After creating a connection it doesn't run until after moved away/come back.
-
-## When Create Song, Jump to It
-
-## Hide Prog Chg in Conn Editor Until Output Channel Picked
+## Hide/Disable Prog Chg in Conn Editor Until Output Channel Picked
 
 ## Menu Bar Not Accepting Clicks
 
@@ -24,6 +18,8 @@ then switch back. This is horrible, but I'm not yet sure how to debug this.
 I suspect an OS update (I'm on Catalina 10.15.6) because I recompiled and
 ran multiple older working versions of KeyMaster and the problem still
 exists.
+
+## Notes Field Scrolls to Bottom When Move to Song
 
 ## Static Text Field Truncation
 
@@ -37,15 +33,16 @@ I need to test this on my pre-Catalina Mac.
 
 Song and patch name fields in their editors need to be longer.
 
-## Empty Patches
-
-Need to be able to handle empty patches and empty songs for a few reasons.
-First, on create from the GUI it should be empty. Second, if there are no
-attached inputs or outputs we can't create a connection anyway.
-
 ## Nomenclature: "All Notes Off" in menu, "panic" trigger action
 
 # Missing Features
+
+## Per-Connection Filters
+
+Need a way to prevent synths from sending bank and program changes to other
+connected synths. Probably should be on by default.
+
+In fact, why not let them filter anything at all?
 
 ## Mute a Connection or an Instrument Quickly
 
@@ -217,3 +214,5 @@ db version. Could use user_version to do database migrations.
 - Zone note names.
 
 - Song notes and reload features.
+
+- Messages in triggers are hex
