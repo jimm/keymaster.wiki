@@ -184,7 +184,7 @@ db version. Could use user_version to do database migrations.
 
 # Documentation
 
-- Clock
+- Clock.
 
 - Per-connection filters. Explain what program change does, for example, and
   how bank msb/lsb are treated differently than other controllers.
@@ -194,8 +194,10 @@ db version. Could use user_version to do database migrations.
 
 - Connection start prog change/bank only sent if output channel is not "all"
 
+- Velocity transpose behavior.
+
 - Zone note names.
 
 - Song notes and reload features.
 
-- Messages in triggers are hex
+- Messages in triggers are hex.
