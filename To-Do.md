@@ -7,9 +7,7 @@
 >
 > -- markg@be.com
 
-## Hide/Disable Prog Chg in Conn Editor Until Output Channel Picked
-
-## Menu Bar Not Accepting Clicks
+## Menu Bar Not Accepting Clicks: MacOS Catalina
 
 On macOS all of a sudden (starting in mid-August 2020), when KeyMaster is
 launched the main menu does not respond to mouse clicks at all UNTIL you
@@ -21,14 +19,6 @@ exists.
 
 ## Notes Field Scrolls to Bottom When Move to Song
 
-## Static Text Field Truncation
-
-All of a sudden, a bunch of static text fields are being truncated. "Clock"
-is displayed "Cloc", "Name" shows "Nam". Adding a space after the original
-text fixes the problem, but this should not be happening.
-
-I need to test this on my pre-Catalina Mac.
-
 ## Name Field Sizes
 
 Song and patch name fields in their editors need to be longer.
@@ -37,19 +27,7 @@ Song and patch name fields in their editors need to be longer.
 
 # Missing Features
 
-## Per-Connection Filters
-
-Need a way to prevent synths from sending bank and program changes to other
-connected synths. Probably should be on by default.
-
-In fact, why not let them filter anything at all?
-
 ## Mute a Connection or an Instrument Quickly
-
-## Editor for Song MIDI Clock Data
-
-Need to update the song editor so that you can edit the song's clock tempo
-and clock on/off switch. For now you can edit the database.
 
 ## Database migration
 
@@ -205,6 +183,11 @@ https://www.sqlite.org/pragma.html#pragma_user_version to store app id and
 db version. Could use user_version to do database migrations.
 
 # Documentation
+
+- Clock
+
+- Per-connection filters. Explain what program change does, for example, and
+  how bank msb/lsb are treated differently than other controllers.
 
 - Document the GUI. Clicking on things to activate (messages send),
   double-click to edit.
