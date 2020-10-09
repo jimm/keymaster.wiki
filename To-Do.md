@@ -17,17 +17,11 @@ I suspect an OS update (I'm on Catalina 10.15.6) because I recompiled and
 ran multiple older working versions of KeyMaster and the problem still
 exists.
 
-## Notes Field Scrolls to Bottom When Move to Song
-
-## Name Field Sizes
-
-Song and patch name fields in their editors need to be longer.
-
-## Nomenclature: "All Notes Off" in menu, "panic" trigger action
-
 # Missing Features
 
 ## Mute a Connection or an Instrument Quickly
+
+from keyboard, from GUI
 
 ## Database migration
 
@@ -184,7 +178,7 @@ db version. Could use user_version to do database migrations.
 
 # Documentation
 
-- Clock.
+- Clock, and trigger to toggle clock.
 
 - Per-connection filters. Explain what program change does, for example, and
   how bank msb/lsb are treated differently than other controllers.
@@ -192,7 +186,9 @@ db version. Could use user_version to do database migrations.
 - Document the GUI. Clicking on things to activate (messages send),
   double-click to edit.
 
-- Connection start prog change/bank only sent if output channel is not "all"
+- Connection: prog change/bank only sent if both input channel is not "all"
+  and output channel is not "input chanel". If those are all/input then
+  KeyMaster doesn't know what channel to send the program change to.
 
 - Velocity transpose behavior.
 
