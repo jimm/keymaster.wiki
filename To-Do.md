@@ -25,37 +25,6 @@ from keyboard, from GUI
 
 ## Database migration
 
-## Instrument Initialization/Editing
-
-Problem: need to store device id because port names can be same for
-different versions of same device (for example, USB and non-USB Sledge
-outputs are both named "Sledge"). But what about disconnected / disabled
-devices?
-
-On startup if no project is loaded, KeyMaster finds all attached MIDI
-instruments. When the project is saved, it saves those instruments. When a
-project is loaded, it loads those instruments and enables/disables them
-depending on if those instruments are currently attached. There's no
-reconciliation done --- it doesn't re-scan for all attached instruments,
-which means that any instruments that are attached but were not saved in the
-database won't be available.
-
-So when a project is loaded, compare loaded to found instruments. If
-different,
-- If found instrument missing, add it
-- If loaded instrument missing, warn (it's disabled) and offer to map
-    - Check to see if it's even used
-    - Options: remap, ignore, delete
-    - Should map add new instrument or replace?
-
-Reaper seems to have four states for MIDI hardware: enabled, disabled, not
-present, and "!!! N/A Enabled", which means it's enabled but not attached.
-KeyMaster should probably do the same, so that instruments are in one of
-those four states.
-
-Finally, should there be a way to edit the list of instruments? Without
-that, all old instruments will hang around forever.
-
 ## "Changed" Flag
 
 Add a "changed" flag to a project in memory so that the program can ask to
@@ -64,7 +33,6 @@ https://docs.wxwidgets.org/trunk/classwx_close_event.html
 - Ask to save when new project or open file
 - Disable save and save as menu items if nothing changed
 
-
 # New Feature Ideas
 
 > Innovation is not about saying yes to everything. It's about saying NO to all
@@ -72,17 +40,25 @@ https://docs.wxwidgets.org/trunk/classwx_close_event.html
 >
 > -- Steve Jobs
 
-- Sustain latch. First down/up (non-zero/0) turn on sustain. Second pair
-  turns it off.
+- Duplicate song/patch/connection. Copy patch/connection so you can copy it
+  to another song/patch.
 
-- Sustain -> Sostenuto.
+- Reorder patches and connections.
+
+- Names for connections: "brass", "bass", etc.
+
+- Hex / decimal converter.
+
+- Mark files so you can know, for example, which ones you've played in an
+  evening and which you've not played yet.
+
+- When go to song or patch, make patch list focus.
+
+- Sustain latch. First down/up (non-zero/0) turn on sustain. Second pair
+  turns it off. Button and/or keyboard latch, too?
 
 - Timing tests from input to output to make sure the connection code is fast
   enough.
-
-- MIDI monitor. Split window/two windows showing incoming MIDI and outgoing
-  MIDI. First col is instrument symbol then raw MIDI bytes. Use threads.
-  (This code exists but is hidden because refresh is broken.)
 
 - Let Named Messages send MIDI files or raw data files containing MIDI bytes.
 
@@ -190,10 +166,18 @@ db version. Could use user_version to do database migrations.
   and output channel is not "input chanel". If those are all/input then
   KeyMaster doesn't know what channel to send the program change to.
 
-- Velocity transpose behavior.
+- Velocity curves.
 
 - Zone note names.
 
 - Song notes and reload features.
 
 - Messages in triggers are hex.
+
+- Instrument initialization/editing. On startup if no project is loaded,
+  KeyMaster finds all attached MIDI instruments. When the project is saved,
+  it saves those instruments. When a project is loaded, it loads those
+  instruments and tries to "attach" them to the instruments Keymaster found.
+  If they match (by name and input/output type) then all is well. For every
+  instrument in the database that was not found, we create a new instrument
+  that will be marked as disabled and won't read or write MIDI.
