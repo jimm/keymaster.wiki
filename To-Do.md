@@ -19,19 +19,7 @@ exists.
 
 # Missing Features
 
-## Mute a Connection or an Instrument Quickly
-
-from keyboard, from GUI
-
 ## Database migration
-
-## "Changed" Flag
-
-Add a "changed" flag to a project in memory so that the program can ask to
-save when quitting or opening a new project.
-https://docs.wxwidgets.org/trunk/classwx_close_event.html
-- Ask to save when new project or open file
-- Disable save and save as menu items if nothing changed
 
 # New Feature Ideas
 
@@ -39,6 +27,8 @@ https://docs.wxwidgets.org/trunk/classwx_close_event.html
 > but the most crucial features.
 >
 > -- Steve Jobs
+
+- Mute a connection or an instrument quickly from keyboard, from GUI
 
 - Duplicate song/patch/connection. Copy patch/connection so you can copy it
   to another song/patch.
