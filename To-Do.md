@@ -177,3 +177,5 @@ db version. Could use user_version to do database migrations.
   If they match (by name and input/output type) then all is well. For every
   instrument in the database that was not found, we create a new instrument
   that will be marked as disabled and won't read or write MIDI.
+
+- Double click instrument in instrument window to edit the short name.
