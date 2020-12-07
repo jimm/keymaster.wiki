@@ -19,6 +19,12 @@ exists.
 
 # Missing Features
 
+## Start/continue/stop buttons in clock panel
+
+## Start/continue/stop trigger actions
+
+remove toggle_clock when do this
+
 ## Database migration
 
 # New Feature Ideas
