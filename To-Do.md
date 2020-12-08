@@ -19,6 +19,8 @@ exists.
 
 # Missing Features
 
+## Velocity curve editor
+
 ## Start/continue/stop buttons in clock panel
 
 ## Start/continue/stop trigger actions
