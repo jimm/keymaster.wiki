@@ -5,6 +5,10 @@
 
 # Introduction
 
+**NOTE** Most of this tutorial needs to be rewritten to use (and show off)
+GUI editing, rather than the older text-based editing. The other pages
+should still be accurate.
+
 This tutorial walks you through creating a KeyMaster song from scratch. It
 assumes you have a compiled version of the `keymaster` command. Start by
 running `keymaster` with no arguments. This will first scan your system to
@@ -40,6 +44,9 @@ will appear in the Patches panel.
 Double-click on the "Unnamed Patch" patch and a dialog box will appear.
 
 ## A Patch
+
+**NOTE** The entire remainder of this tutorial needs to be rewritten to use
+(and show off) GUI editing, rather than the older text-based editing.
 
 Let's add a patch that connects the input from `:keys` to the output
 `:another` on channel 1.
@@ -116,8 +123,6 @@ are sent to all outputs. Let's define a tune request message.
 0xf6
 ```
 ~~~~
-
-**TODO: NOT YET IMPLEMENTED**
 
 We can bind messages to computer keys. Here we'll bind the tune request
 message to F1 and the full volume message to F2. The names here must match
