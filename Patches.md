@@ -37,6 +37,7 @@ instrument and (optional) output channel, and the following values:
 - Program change number (optional)
 - Keyboard zone (low/high keys, default is all notes from 0-127)
 - Transpose (default is 0)
+- Velocity curve (default is linear)
 - Sysex filter on/off (on by default, meaning sysex messages are filtered out)
 - Controller mappings
 
@@ -152,6 +153,22 @@ illustratvie example:
 
 In this case, if the input value was 100 (halfway between 90 and 110) then
 the output value would be 35 (half way between 30 and 40).
+
+## Velocity Curves
+
+The default velocity curve is linear. The initially available curves
+are
+- Linear ("lin")
+- Exponential ("exp") - rises slowly at first, then quicker later
+- Half Exponential ("exp/2") - halfway between exponential and linear
+- Inverse Exponential ("-exp") - rises quickly at first, then slower later
+- Half Inverse Exponential ("-exp/2" - halfway between inverse exponential
+  and linear
+
+You can also create your own exponential curves. Unfortunately, there is as
+of yet no way to do so from within KeyMaster. You'd have to encode it as a
+string containing 128 two-digit hex values that are the output values at
+each step. Take a look at the existing values in any KeyMaster database.
 
 # Processing Incoming MIDI Data
 

@@ -87,6 +87,10 @@ If you start KeyMaster without specifying a save file, it scans your system
 to find all attached MIDI devices and then, as a convenience, creates a
 number of songs that link them together in various combinations.
 
+# Saves
+
+KeyMaster data is saved into SQLite databases. Feel free to tweak them!
+
 # More Information
 
 See the Sidebar.
