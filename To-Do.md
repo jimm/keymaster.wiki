@@ -9,6 +9,11 @@
 
 # Missing Features
 
+## Jump to song when program change received
+
+For external control by a program like
+[BandHelper](https://www.bandhelper.com/).
+
 ## Velocity curve editor
 
 ## Start/continue/stop buttons in clock panel
@@ -26,7 +31,7 @@ remove toggle_clock when do this
 >
 > -- Steve Jobs
 
-- Mute a connection or an instrument quickly from keyboard, from GUI
+- Mute a connection or an instrument quickly from keyboard or from GUI
 
 - Duplicate song/patch/connection. Copy patch/connection so you can copy it
   to another song/patch.
@@ -37,7 +42,7 @@ remove toggle_clock when do this
 
 - Hex / decimal converter.
 
-- Mark files so you can know, for example, which ones you've played in an
+- Mark songs so you can know, for example, which ones you've played in an
   evening and which you've not played yet.
 
 - When go to song or patch, make patch list focus.
